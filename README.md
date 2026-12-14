@@ -13,9 +13,12 @@ Phones connect through a Google Firebase Realtime Database, so any Wi-Fi or mobi
    ```json
    {"rules":{"kk":{"$room":{".read":true,".write":true}}}}
    ```
-3. **Database address:** copy the address shown at the top of the Data tab (it ends in `firebasedatabase.app`). Either paste it into `DEFAULT_DB` near the top of the script in `index.html`, or enter it on the first launch. The invite link carries it to the other players.
+3. **Database address:** already set in `DEFAULT_DB` near the top of the script in `index.html`. To use another database, change it there.
 4. **Hosting:** serve the file over HTTPS, for example with GitHub Pages (Settings → Pages → Deploy from branch `main`, folder `/`). On the free GitHub plan, Pages needs the repository to be public.
 
 ## Playing
+
+Live at https://dennisrobertgrossman-boop.github.io/kozmikus-kiabalda/
+
 
 The captain taps "Új szoba" and shares the 4-letter code or the link. Everyone else opens the same page, enters the code and joins. The captain then taps "Indulás!".
