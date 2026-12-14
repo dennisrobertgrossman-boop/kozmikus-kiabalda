@@ -4,11 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#0b1330">
+<meta name="format-detection" content="telephone=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Kiabálda">
+<meta name="application-name" content="Kiabálda">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Kozmikus Kiabálda</title>
 <style>
 :root{--bg:#0b1330;--metal:#16214a;--cell:#1b2858;--ink:#eef2ff;--dim:#8c99c7;--acc:#ff8a1f;--ok:#37d98a;--bad:#ff4d5a;--blue:#4cc3ff;--yel:#ffd23f}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.4 "Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;overflow:hidden;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.4 "Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;overflow:hidden;touch-action:manipulation;-webkit-user-select:none;user-select:none;overscroll-behavior:none;-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-touch-callout:none}
 input,button{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;padding:0}
 #app{height:100dvh;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
@@ -68,7 +77,8 @@ ol.rules{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;c
 .sl input::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:8px;background:var(--c);border:3px solid #070b1c;margin-top:-11px}
 .sl input::-moz-range-track{height:12px;border-radius:6px;background:#0b1026;border:2px solid #070b1c}
 .sl input::-moz-range-thumb{width:26px;height:26px;border-radius:8px;background:var(--c);border:3px solid #070b1c}
-.ticks{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--dim);padding:0 9px}
+.ticks{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--dim);padding:0 3px}
+.ticks>*{padding:4px 6px;cursor:pointer}
 .ticks b{color:var(--yel)}
 .dial{position:relative;width:min(118px,15vh);width:min(118px,96cqmin);aspect-ratio:1}
 .dial .knob{position:absolute;inset:26%;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff3,transparent 50%),var(--c);border:3px solid #070b1c;transform:rotate(var(--a));transition:transform .2s}
@@ -97,6 +107,9 @@ ol.rules{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;c
 .hit-screen{animation:jolt .45s}
 #hg{position:fixed;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom) + 12px);z-index:19;background:#2a0b14;border:3px solid var(--bad);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;text-align:center;font-weight:700;box-shadow:0 8px 30px #000a}
 #hg[hidden]{display:none}
+#rot{display:none;position:fixed;inset:0;z-index:30;background:var(--bg);align-items:center;justify-content:center;text-align:center;padding:30px;font-size:22px;font-weight:800}
+@media (orientation:landscape) and (max-height:500px) and (pointer:coarse){#rot{display:flex}}
+#inst p{font-size:15px;color:#c9d2f2}
 #net{position:fixed;left:0;right:0;top:0;z-index:20;background:var(--bad);color:#fff;font-weight:700;text-align:center;padding:calc(env(safe-area-inset-top) + 6px) 10px 6px;font-size:14px}
 @keyframes jolt{0%,100%{transform:none}20%{transform:translate(-8px,3px)}40%{transform:translate(7px,-4px)}60%{transform:translate(-5px,2px)}80%{transform:translate(4px,0)}}
 @keyframes flick{0%,100%{opacity:.35}45%{opacity:.08}50%{opacity:.6}55%{opacity:.1}}
@@ -107,6 +120,7 @@ ol.rules{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;c
 </head>
 <body>
 <div id="net" hidden>Nincs kapcsolat – újracsatlakozás…</div>
+<div id="rot">Fordítsd álló helyzetbe a telefont!</div>
 <div id="hg" hidden><span>A kapitány telefonja nem válaszol.</span><button class="big" id="take">Átveszem a kapitányságot</button></div>
 <div id="app"><div class="scr"><h1>Kozmikus <em>Kiabálda</em></h1><p class="sub">Betöltés…</p></div></div>
 <script type="module">
@@ -174,9 +188,10 @@ function orderText(c, v) {
 // ====== Hálózat (Firebase Realtime Database) ======
 let D = null, db = null;
 const r = p => D.ref(db, p);
-const S = { pid: store.get('kk_pid', true) || uid(), name: store.get('kk_name') || '', code: null, host: null,
+const S = { pid: store.get('kk_pid') || uid(), name: store.get('kk_name') || '', code: null, host: null,
   st: { s: 'lobby' }, players: {}, panel: null, panelKey: '', vals: {}, order: null, hz: null, conn: false, offs: [] };
-store.set('kk_pid', S.pid, true);
+store.set('kk_pid', S.pid);
+const saveRoom = () => { if (S.code) store.set('kk_room', JSON.stringify({ c: S.code, t: Date.now() })); };
 const R = () => `kk/${S.code}`;
 
 async function initNet() {
@@ -359,7 +374,7 @@ class Host {
 
 // ====== Hang, rezgés, képernyő ébren tartása ======
 let AC = null;
-function au() { if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch { } } if (AC && AC.state === 'suspended') AC.resume(); return AC; }
+function au() { if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch { } } if (AC && AC.state !== 'running' && AC.state !== 'closed') AC.resume().catch(() => { }); return AC; }
 function tone(f, d = .12, type = 'square', vol = .07, when = 0) {
   const a = au(); if (!a) return;
   const o = a.createOscillator(), g = a.createGain(), t = a.currentTime + when;
@@ -378,8 +393,12 @@ const sfx = {
 function buzz(p) { try { navigator.vibrate && navigator.vibrate(p); } catch { } }
 let wl = null;
 async function wake() { try { if ('wakeLock' in navigator && document.visibilityState === 'visible') wl = await navigator.wakeLock.request('screen'); } catch { } }
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && S.code) wake(); });
-document.addEventListener('pointerdown', () => { au(); askMotion(); }, { once: true });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { S.hbAt = performance.now(); if (S.code) wake(); } });
+let motionAsked = false;
+function gesture() { au(); if (S.code && !motionAsked) { motionAsked = true; askMotion(); } }
+document.addEventListener('touchend', gesture, { passive: true });
+document.addEventListener('click', gesture);
+document.addEventListener('contextmenu', e => { if (S.code) e.preventDefault(); });
 async function askMotion() {
   try { if (window.DeviceMotionEvent && typeof DeviceMotionEvent.requestPermission === 'function') await DeviceMotionEvent.requestPermission(); } catch { }
 }
@@ -404,7 +423,7 @@ async function joinRoom(code) {
 async function enterRoom(code) {
   leaveRoom(true);
   S.code = code;
-  store.set('kk_room', code, true);
+  saveRoom();
   await D.update(r(`${R()}/players/${S.pid}`), { n: S.name, on: true, j: Date.now() });
   S.hostId = null; S.hbAt = 0; S.hbSeen = false;
   presenceUp();
@@ -429,7 +448,7 @@ function leaveRoom(quiet) {
   if (S.code && !quiet) {
     D.onDisconnect(r(`${R()}/players/${S.pid}/on`)).cancel();
     D.update(r(`${R()}/players/${S.pid}`), { on: false });
-    store.del('kk_room', true);
+    store.del('kk_room');
     S.code = null;
     const u = new URL(location.href); u.searchParams.delete('szoba');
     try { history.replaceState(null, '', u); } catch { }
@@ -468,6 +487,7 @@ async function takeOver() {
 // ====== Kliens állapot ======
 function onSt(st) {
   const prev = S.st;
+  saveRoom();
   S.st = st;
   if (prev.s === 'play' && st.s === 'play' && st.hull < prev.hull) { sfx.hit(); jolt(); }
   if (st.s !== 'play') { S.hz = null; S.order = null; }
@@ -564,15 +584,16 @@ const VIEWS = {
       <p class="sub">Kooperatív kiabálós űrhajós játék, 2–8 főre, egy szobában.</p>
       <div class="card">
         <label for="nm">A neved</label>
-        <input id="nm" type="text" maxlength="16" autocomplete="off" placeholder="pl. Zsófi" value="${esc(S.name)}">
+        <input id="nm" type="text" maxlength="16" autocomplete="off" enterkeyhint="next" placeholder="pl. Zsófi" value="${esc(S.name)}">
       </div>
       <div class="card">
         <label for="cd">Van szobakódod?</label>
-        <div class="row"><input id="cd" type="text" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="ABCD" value="${esc(pre)}" style="text-transform:uppercase;letter-spacing:.15em;font-weight:700"><button class="big alt" id="join" style="flex:0 0 auto;width:auto;padding:12px 18px">Belépés</button></div>
+        <div class="row"><input id="cd" type="text" maxlength="4" autocomplete="off" enterkeyhint="go" autocapitalize="characters" placeholder="ABCD" value="${esc(pre)}" style="text-transform:uppercase;letter-spacing:.15em;font-weight:700"><button class="big alt" id="join" style="flex:0 0 auto;width:auto;padding:12px 18px">Belépés</button></div>
         <p class="sub" style="text-align:center">vagy</p>
         <button class="big" id="mk">Új szoba (te leszel a kapitány)</button>
         <p class="err" id="err"></p>
       </div>
+      <div class="card" id="inst" hidden></div>
       <div class="card"><h2>Hogyan kell játszani?</h2>
         <ol class="rules">
           <li>Mindenkinek saját irányítópultja van, furcsa nevű kezelőkkel.</li>
@@ -587,11 +608,14 @@ const VIEWS = {
       const nm = $('#nm').value.trim();
       if (!nm) { $('#err').textContent = 'Előbb írd be a neved!'; $('#nm').focus(); return; }
       S.name = nm; store.set('kk_name', nm);
-      askMotion(); au();
+      motionAsked = true; askMotion(); au();
       $('#err').textContent = ''; $('#mk').disabled = $('#join').disabled = true;
       try { await fn(); } catch (e) { $('#err').textContent = e.message || 'Hiba történt, próbáld újra.'; $('#mk').disabled = $('#join').disabled = false; }
     };
     $('#mk').onclick = () => go(createRoom);
+    $('#nm').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); if ($('#cd').value.trim()) $('#join').click(); else $('#nm').blur(); } });
+    $('#cd').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('#join').click(); } });
+    renderInstall();
     $('#join').onclick = () => go(() => {
       const c = $('#cd').value.trim().toUpperCase();
       if (!/^[A-Z]{4}$/.test(c)) throw new Error('A szobakód 4 betű.');
@@ -639,6 +663,12 @@ const VIEWS = {
       if (v === S.vals[id] && c.k !== 'sw') return;
       S.vals[id] = v; sfx.click(); paintCtl(c); send({ t: 'c', c: id, v });
     });
+    pn.addEventListener('click', e => {
+      const tk = e.target.closest('.ticks > *'); if (!tk) return;
+      const i = tk.parentElement.parentElement.querySelector('input'); const v = [...tk.parentElement.children].indexOf(tk);
+      if (!i || +i.value === v) return;
+      i.value = v; i.dispatchEvent(new Event('input', { bubbles: true })); i.dispatchEvent(new Event('change', { bubbles: true }));
+    });
     pn.addEventListener('input', e => {
       const i = e.target.closest('input[data-c]'); if (!i) return;
       const t = i.parentElement.querySelector('.ticks'); [...t.children].forEach((x, k) => x.outerHTML = k === +i.value ? `<b>${k}</b>` : `<span>${k}</span>`);
@@ -674,7 +704,7 @@ function crewHtml(mark) {
 function update() {
   const st = S.st;
   if (screen === 'lobby') {
-    $('#crew').innerHTML = crewHtml((p, x) => !x.on ? 'nincs itt' : S.host && p === S.pid ? 'kapitány' : '');
+    $('#crew').innerHTML = crewHtml((p, x) => !x.on ? 'nincs itt' : p === S.hostId ? 'kapitány' : '');
     const n = Object.values(S.players).filter(x => x.on).length;
     $('#lb').innerHTML = S.host
       ? `<button class="big" id="go"${n < 1 ? ' disabled' : ''}>Indulás! (${n} fő)</button>${n < 2 ? '<p class="sub" style="margin-top:8px;text-align:center">Legalább 2 fő ajánlott – egyedül csak próbának jó.</p>' : ''}`
@@ -756,6 +786,25 @@ function applyHz() {
   }
 }
 
+// ====== Telepítés webalkalmazásként ======
+let instEvt = null;
+const standalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); instEvt = e; renderInstall(); });
+window.addEventListener('appinstalled', () => { instEvt = null; renderInstall(); });
+function renderInstall() {
+  const el = $('#inst'); if (!el) return;
+  const touch = matchMedia('(pointer:coarse)').matches;
+  if (standalone() || (!instEvt && !isIOS && !touch)) { el.hidden = true; return; }
+  el.hidden = false;
+  if (instEvt) el.innerHTML = `<h2>Telepítés</h2><p>Tedd ki a játékot a kezdőképernyőre: így teljes képernyőn, alkalmazásként fut.</p><button class="big alt" id="instb">Telepítés a kezdőképernyőre</button>`;
+  else if (isIOS) el.innerHTML = `<h2>Tedd ki a kezdőképernyőre</h2><p>Safariban koppints a Megosztás gombra (a négyzet felfelé mutató nyíllal), majd válaszd a főképernyőhöz adást (angol nyelvű telefonon: „Add to Home Screen”). Utána a kezdőképernyőről indítsd a játékot.</p>`;
+  else el.innerHTML = `<h2>Tedd ki a kezdőképernyőre</h2><p>Chrome-ban nyisd meg a jobb felső menüt (⋮), és válaszd az alkalmazás telepítését vagy a kezdőképernyőhöz adást (angolul: „Install app” vagy „Add to Home screen”).</p>`;
+  const b = $('#instb');
+  if (b) b.onclick = async () => { const e = instEvt; instEvt = null; try { e.prompt(); await e.userChoice; } catch { } renderInstall(); };
+}
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => { });
+
 // ====== Indulás ======
 async function boot() {
   render();
@@ -763,9 +812,10 @@ async function boot() {
   try { await initNet(); }
   catch (e) { const l = $('#ld'); if (l) l.textContent = 'Nem sikerült betölteni a hálózati modult. Ellenőrizd az internetet, és frissítsd az oldalt.'; return; }
   render();
-  const again = store.get('kk_room', true);
+  let again = null;
+  try { const x = JSON.parse(store.get('kk_room') || 'null'); if (x && /^[A-Z]{4}$/.test(x.c) && Date.now() - x.t < 3 * 3600e3) again = x.c; } catch { }
   if (again && S.name) {
-    try { const m = (await D.get(r(`kk/${again}/meta`))).val(); if (m) await enterRoom(again); else store.del('kk_room', true); } catch { }
+    try { const m = (await D.get(r(`kk/${again}/meta`))).val(); if (m) await enterRoom(again); else store.del('kk_room'); } catch { }
   }
 }
 $('#take').onclick = takeOver;

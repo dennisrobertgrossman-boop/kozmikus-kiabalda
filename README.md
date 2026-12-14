@@ -18,6 +18,8 @@ Phones connect through a Google Firebase Realtime Database, so any Wi-Fi or mobi
 
 ## Playing
 
+The page is an installable web app. On iPhone: open it in Safari, tap Share, then "Add to Home Screen". On Android: Chrome menu (⋮), then "Install app" or "Add to Home screen".
+
 Live at https://dennisrobertgrossman-boop.github.io/kozmikus-kiabalda/
 
 
