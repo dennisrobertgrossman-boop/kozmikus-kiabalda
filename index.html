@@ -55,10 +55,10 @@ ol.rules{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;c
 .panel{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(0,1fr);gap:8px;min-height:0}
 .cell{background:var(--cell);border-radius:14px;padding:8px 6px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:4px;border:2px solid #24356f;position:relative;transition:transform .4s,opacity .3s}
 .lbl{font-weight:800;font-size:14px;text-align:center;line-height:1.12;color:#fff;letter-spacing:.01em}
-.ctl{flex:1;display:flex;align-items:center;justify-content:center;width:100%}
-.cbtn{width:min(74px,17vh);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6,transparent 45%),var(--c);border:4px solid #070b1c;box-shadow:0 6px 0 #070b1c}
+.ctl{flex:1;display:flex;align-items:center;justify-content:center;width:100%;min-height:0;container-type:size}
+.cbtn{width:min(74px,12vh);width:min(74px,86cqmin);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6,transparent 45%),var(--c);border:4px solid #070b1c;box-shadow:0 6px 0 #070b1c}
 .cbtn:active,.cbtn.hit{transform:translateY(5px);box-shadow:0 1px 0 #070b1c}
-.csw{width:100px;height:48px;border-radius:24px;background:#0b1026;border:3px solid #070b1c;position:relative}
+.csw{flex:none;width:100px;height:48px;border-radius:24px;background:#0b1026;border:3px solid #070b1c;position:relative}
 .csw::after{content:"KI";position:absolute;top:3px;left:3px;width:48px;height:36px;border-radius:18px;background:#8c99c7;color:#070b1c;font-size:15px;font-weight:900;line-height:36px;text-align:center;transition:transform .15s,background .15s}
 .csw[aria-pressed=true]{background:#0f3b2a}
 .csw[aria-pressed=true]::after{content:"BE";transform:translateX(43px);background:var(--ok)}
@@ -70,23 +70,23 @@ ol.rules{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;c
 .sl input::-moz-range-thumb{width:26px;height:26px;border-radius:8px;background:var(--c);border:3px solid #070b1c}
 .ticks{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--dim);padding:0 9px}
 .ticks b{color:var(--yel)}
-.dial{position:relative;width:min(118px,24vh);aspect-ratio:1}
+.dial{position:relative;width:min(118px,15vh);width:min(118px,96cqmin);aspect-ratio:1}
 .dial .knob{position:absolute;inset:26%;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff3,transparent 50%),var(--c);border:3px solid #070b1c;transform:rotate(var(--a));transition:transform .2s}
 .dial .knob::after{content:"";position:absolute;left:50%;top:6%;width:5px;height:36%;margin-left:-2.5px;border-radius:3px;background:#070b1c}
-.dial button{position:absolute;width:34%;height:34%;border-radius:50%;font-weight:800;font-size:15px;color:var(--dim)}
+.dial button{position:absolute;width:36%;height:36%;border-radius:50%;font-weight:800;font-size:15px;color:var(--dim)}
 .dial button[aria-pressed=true]{color:var(--yel);background:#ffd23f22}
-.dial .p1{left:-4%;top:-4%}.dial .p2{right:-4%;top:-4%}.dial .p3{right:-4%;bottom:-4%}.dial .p4{left:-4%;bottom:-4%}
-.sel{display:grid;grid-template-columns:1fr;gap:4px;width:100%}
+.dial .p1{left:0;top:0}.dial .p2{right:0;top:0}.dial .p3{right:0;bottom:0}.dial .p4{left:0;bottom:0}
+.sel{display:grid;grid-template-columns:1fr;grid-auto-rows:minmax(0,1fr);gap:4px;width:100%;height:100%;max-height:132px}
 .sel.n4{grid-template-columns:1fr 1fr}
-.sel button{padding:5px 2px;border-radius:8px;background:#0b1026;font-size:12px;font-weight:800;color:var(--dim);border:2px solid #070b1c}
+.sel button{padding:2px;min-height:0;border-radius:8px;background:#0b1026;font-size:12px;font-weight:800;color:var(--dim);border:2px solid #070b1c}
 .sel button[aria-pressed=true]{background:var(--c);color:#070b1c}
 /* hazards */
 .play.dark .cell{animation:flick 1.1s infinite}
 .play.dark .cell .lbl{opacity:.12}
 .play.dark .panel{filter:brightness(.25)}
 .play.fog .otext{filter:blur(3.5px);animation:wob 1.4s infinite ease-in-out}
-.play.scr .cell:nth-child(odd){transform:rotate(-7deg) scale(.94)}
-.play.scr .cell:nth-child(even){transform:rotate(6deg) translateY(6px)}
+.play.scram .cell:nth-child(odd){transform:rotate(-7deg) scale(.94)}
+.play.scram .cell:nth-child(even){transform:rotate(6deg) translateY(6px)}
 .hzb{position:absolute;left:10px;right:10px;top:42%;text-align:center;font-weight:900;font-size:24px;color:var(--yel);text-shadow:0 2px 8px #000;pointer-events:none;animation:pulse .6s infinite alternate;z-index:4}
 .shake{position:absolute;inset:0;background:#3a0710ee;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center}
 .shake h2{font-size:30px;color:var(--yel);line-height:1.1}
@@ -95,6 +95,8 @@ ol.rules{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;c
 .knock{width:150px;height:150px;border-radius:50%;background:var(--bad);font-size:30px;font-weight:900;color:#fff;border:5px solid #070b1c;box-shadow:0 7px 0 #070b1c}
 .knock:active{transform:translateY(6px);box-shadow:0 1px 0 #070b1c}
 .hit-screen{animation:jolt .45s}
+#hg{position:fixed;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom) + 12px);z-index:19;background:#2a0b14;border:3px solid var(--bad);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;text-align:center;font-weight:700;box-shadow:0 8px 30px #000a}
+#hg[hidden]{display:none}
 #net{position:fixed;left:0;right:0;top:0;z-index:20;background:var(--bad);color:#fff;font-weight:700;text-align:center;padding:calc(env(safe-area-inset-top) + 6px) 10px 6px;font-size:14px}
 @keyframes jolt{0%,100%{transform:none}20%{transform:translate(-8px,3px)}40%{transform:translate(7px,-4px)}60%{transform:translate(-5px,2px)}80%{transform:translate(4px,0)}}
 @keyframes flick{0%,100%{opacity:.35}45%{opacity:.08}50%{opacity:.6}55%{opacity:.1}}
@@ -105,6 +107,7 @@ ol.rules{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;c
 </head>
 <body>
 <div id="net" hidden>Nincs kapcsolat – újracsatlakozás…</div>
+<div id="hg" hidden><span>A kapitány telefonja nem válaszol.</span><button class="big" id="take">Átveszem a kapitányságot</button></div>
 <div id="app"><div class="scr"><h1>Kozmikus <em>Kiabálda</em></h1><p class="sub">Betöltés…</p></div></div>
 <script type="module">
 {
@@ -140,6 +143,7 @@ const COLORS = ['#ff5d6c','#ffb03f','#ffd23f','#37d98a','#4cc3ff','#b48cff','#ff
 const SUF = ['nullára','egyesre','kettesre','hármasra','négyesre','ötösre'];
 const KINDS = [['btn',25],['sw',20],['sl',20],['dial',15],['sel',20]];
 const PANEL_SIZE = 6;
+const az = n => (n === 1 || n === 5 || (n >= 50 && n < 60) || (n >= 500 && n < 600) || (n >= 1000 && n < 2000)) ? 'az' : 'a';
 
 function genPanel(names, counter) {
   const list = [];
@@ -148,7 +152,7 @@ function genPanel(names, counter) {
     names.add(name);
     let w = rnd(100), k = 'btn';
     for (const [kk, p] of KINDS) { if (w < p) { k = kk; break; } w -= p; }
-    const c = { id: 'c' + (counter.n++), k, n: name, col: pick(COLORS) };
+    const c = { id: counter.pre + (counter.n++), k, n: name, col: pick(COLORS) };
     if (k === 'sw') c.v = Math.random() < .5;
     if (k === 'sl') c.v = rnd(6);
     if (k === 'dial') c.v = 1 + rnd(4);
@@ -211,30 +215,38 @@ class Host {
       D.onChildAdded(r(this.R + '/act'), s => { const a = s.val(); D.remove(s.ref); if (a) this.act(a); }),
     ];
     this.timer = setInterval(() => this.tick(), 200);
+    this.hbT = setInterval(() => this.beat(), 3000);
+    this.last = Date.now();
   }
+  beat() { D.set(r(this.R + '/hb'), Date.now()); }
   async restore() {
     const s = (await D.get(r(this.R + '/st'))).val() || { s: 'lobby' };
     this.st = s; this.tot = s.tot || 0;
-    if (s.s === 'play' || s.s === 'warp') this.startSector(s.sec || 1);
+    if (s.s === 'play') this.startSector(s.sec || 1);
+    else this.checkReady();
   }
-  up() { D.onDisconnect(r(this.R + '/st/hostGone')).set(true); D.update(r(this.R + '/st'), { hostGone: false }); }
-  stop() { clearInterval(this.timer); this.offs.forEach(f => f()); D.onDisconnect(r(this.R + '/st/hostGone')).cancel(); }
+  up() { D.onDisconnect(r(this.R + '/st/hostGone')).set(true); D.update(r(this.R + '/st'), { hostGone: false }); this.beat(); }
+  stop() { clearInterval(this.timer); clearInterval(this.hbT); this.offs.forEach(f => f()); D.onDisconnect(r(this.R + '/st/hostGone')).cancel(); }
   on(p) { return !!(this.players[p] && this.players[p].on); }
   put(patch) { Object.assign(this.st, patch); D.update(r(this.R + '/st'), patch); }
   dur() { const n = this.part.length; return Math.max(7000, 15000 - 1200 * (this.st.sec - 1)) + (n >= 5 ? 1500 : 0); }
   dmg() { return Math.min(20, 8 + 2 * this.st.sec); }
   startGame() { this.tot = 0; this.st.hull = 100; this.startSector(1); }
-  toLobby() { this.orders = {}; this.hz = {}; D.set(r(this.R + '/orders'), null); D.set(r(this.R + '/hz'), null); D.set(r(this.R + '/panels'), null); this.put({ s: 'lobby', rdy: null }); }
+  toLobby() { this.orders = {}; this.hz = {}; D.set(r(this.R + '/orders'), null); D.set(r(this.R + '/hz'), null); D.set(r(this.R + '/panels'), null); D.set(r(this.R + '/vals'), null); this.put({ s: 'lobby', rdy: null }); }
   startSector(sec) {
     const ps = this.players;
     this.part = Object.keys(ps).filter(p => ps[p].on).sort((a, b) => (ps[a].j || 0) - (ps[b].j || 0));
     const names = new Set(), panels = {};
+    // Minden szektor (és minden kapitány) egyedi azonosítókat kap, hogy a telefonok biztosan észrevegyék az új pultot.
+    this.counter = { pre: 'c' + uid().slice(0, 5) + '_', n: 1 };
     this.ctrls = {}; this.owner = {}; this.vals = {}; this.orders = {}; this.hz = {}; this.lastC = {};
     for (const p of this.part) {
       panels[p] = genPanel(names, this.counter);
       for (const c of panels[p]) { this.ctrls[c.id] = c; this.owner[c.id] = p; this.vals[c.id] = c.v; }
     }
-    D.set(r(this.R + '/orders'), null); D.set(r(this.R + '/hz'), null); D.set(r(this.R + '/panels'), panels);
+    const vals = {};
+    for (const [id, v] of Object.entries(this.vals)) if (v !== undefined) vals[id] = v;
+    D.set(r(this.R + '/orders'), null); D.set(r(this.R + '/hz'), null); D.set(r(this.R + '/vals'), vals); D.set(r(this.R + '/panels'), panels);
     const n = Math.max(1, this.part.length);
     this.put({ s: 'play', sec, prog: 0, need: 4 + 3 * n + (sec - 1), hull: this.st.hull ?? 100, rdy: null, tot: this.tot, hostGone: false });
     this.orderAt = Date.now() + 2000;
@@ -273,7 +285,7 @@ class Host {
     if (a.t === 'c') {
       const c = this.ctrls[a.c];
       if (!c || this.owner[a.c] !== a.p) return;
-      if (c.k !== 'btn') this.vals[a.c] = a.v;
+      if (c.k !== 'btn' && this.vals[a.c] !== a.v) { this.vals[a.c] = a.v; D.set(r(`${this.R}/vals/${a.c}`), a.v); }
       for (const [p, o] of Object.entries(this.orders)) {
         if (o.c === a.c && (c.k === 'btn' || o.v === a.v)) { this.ok(p); break; }
       }
@@ -307,8 +319,16 @@ class Host {
     this.checkReady();
   }
   tick() {
+    const now = Date.now(), gap = now - this.last;
+    this.last = now;
     if (this.st.s !== 'play') return;
-    const now = Date.now();
+    if (gap > 2500) {
+      // A kapitány telefonja szünetelt (pl. lezárt képernyő): a kiesett időt nem számoljuk bele a parancsokba.
+      for (const o of Object.values(this.orders)) o.exp += gap;
+      for (const h of Object.values(this.hz)) h.exp += gap;
+      this.orderAt += gap; this.hzAt += gap;
+      return;
+    }
     for (const [p, o] of Object.entries(this.orders)) {
       if (!this.on(p)) { delete this.orders[p]; D.set(r(`${this.R}/orders/${p}`), null); continue; }
       if (!this.on(this.owner[o.c])) { this.newOrder(p, null); continue; }
@@ -318,7 +338,7 @@ class Host {
     for (const [p, h] of Object.entries(this.hz)) {
       if (now > h.exp) {
         delete this.hz[p]; D.set(r(`${this.R}/hz/${p}`), null);
-        if (h.ty === 'shake' && !this.damage(this.dmg())) return;
+        if (h.ty === 'shake' && this.on(p) && !this.damage(this.dmg())) return;
       }
     }
     if (now > this.hzAt) {
@@ -359,7 +379,7 @@ function buzz(p) { try { navigator.vibrate && navigator.vibrate(p); } catch { } 
 let wl = null;
 async function wake() { try { if ('wakeLock' in navigator && document.visibilityState === 'visible') wl = await navigator.wakeLock.request('screen'); } catch { } }
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && S.code) wake(); });
-document.addEventListener('pointerdown', () => au(), { once: true });
+document.addEventListener('pointerdown', () => { au(); askMotion(); }, { once: true });
 async function askMotion() {
   try { if (window.DeviceMotionEvent && typeof DeviceMotionEvent.requestPermission === 'function') await DeviceMotionEvent.requestPermission(); } catch { }
 }
@@ -385,9 +405,8 @@ async function enterRoom(code) {
   leaveRoom(true);
   S.code = code;
   store.set('kk_room', code, true);
-  const meta = (await D.get(r(`kk/${code}/meta`))).val() || {};
   await D.update(r(`${R()}/players/${S.pid}`), { n: S.name, on: true, j: Date.now() });
-  if (meta.host === S.pid) S.host = new Host(code);
+  S.hostId = null; S.hbAt = 0; S.hbSeen = false;
   presenceUp();
   const u = new URL(location.href); u.search = ''; u.searchParams.set('szoba', code);
   if (dbUrl !== DEFAULT_DB) u.searchParams.set('db', dbUrl);
@@ -398,13 +417,15 @@ async function enterRoom(code) {
     D.onValue(r(`${R()}/panels/${S.pid}`), s => onPanel(s.val())),
     D.onValue(r(`${R()}/orders/${S.pid}`), s => onOrder(s.val())),
     D.onValue(r(`${R()}/hz/${S.pid}`), s => onHz(s.val())),
+    D.onValue(r(`${R()}/meta/host`), s => onHostId(s.val())),
+    D.onValue(r(`${R()}/hb`), s => { if (s.exists()) { S.hbSeen = true; S.hbAt = performance.now(); } checkHost(); }),
   ];
   wake();
   render();
 }
 function leaveRoom(quiet) {
   S.offs.forEach(f => f()); S.offs = [];
-  if (S.host) { S.host.stop(); S.host = null; }
+  if (S.host) { S.host.stop(); if (!quiet) D.update(r(`${R()}/st`), { hostGone: true }); S.host = null; }
   if (S.code && !quiet) {
     D.onDisconnect(r(`${R()}/players/${S.pid}/on`)).cancel();
     D.update(r(`${R()}/players/${S.pid}`), { on: false });
@@ -413,7 +434,35 @@ function leaveRoom(quiet) {
     const u = new URL(location.href); u.searchParams.delete('szoba');
     try { history.replaceState(null, '', u); } catch { }
   }
-  S.st = { s: 'lobby' }; S.panel = null; S.panelKey = ''; S.order = null; S.hz = null; S.players = {};
+  S.st = { s: 'lobby' }; S.panel = null; S.panelKey = ''; S.order = null; S.hz = null; S.players = {}; S.hostId = null; S.hbSeen = false;
+  checkHost();
+}
+
+// ====== Kapitányváltás ======
+function onHostId(h) {
+  S.hostId = h;
+  if (h === S.pid && !S.host) { S.host = new Host(S.code); S.host.up(); }
+  else if (h !== S.pid && S.host) { S.host.stop(); S.host = null; }
+  render(); checkHost();
+}
+function hostIsGone() {
+  if (!S.code || S.host || !S.conn || !S.hostId) return false;
+  return !!S.st.hostGone || (S.hbSeen && performance.now() - S.hbAt > 9000);
+}
+function checkHost() {
+  const b = $('#hg'); if (!b) return;
+  const gone = hostIsGone();
+  if (b.hidden === !gone) return;
+  b.hidden = !gone;
+  if (gone) { const t = $('#take'); t.disabled = false; t.textContent = 'Átveszem a kapitányságot'; }
+}
+setInterval(checkHost, 1000);
+async function takeOver() {
+  const old = S.hostId, t = $('#take');
+  t.disabled = true; t.textContent = 'Átvétel…';
+  try {
+    await D.runTransaction(r(`${R()}/meta/host`), cur => (cur === old ? S.pid : undefined));
+  } catch { t.disabled = false; t.textContent = 'Nem sikerült – próbáld újra'; }
 }
 
 // ====== Kliens állapot ======
@@ -424,7 +473,7 @@ function onSt(st) {
   if (st.s !== 'play') { S.hz = null; S.order = null; }
   if (st.s === 'warp' && prev.s === 'play') tone(520, .5, 'sine', .1), tone(780, .6, 'sine', .1, .15);
   if (st.s === 'over' && prev.s === 'play') { tone(200, .6, 'sawtooth', .1); tone(120, .9, 'sawtooth', .1, .3); buzz(600); }
-  render();
+  render(); checkHost();
 }
 function onPanel(p) {
   S.panel = p || null;
@@ -433,6 +482,13 @@ function onPanel(p) {
     S.panelKey = key; S.vals = {};
     if (p) for (const c of p) S.vals[c.id] = c.v;
     renderPanel();
+    if (p) D.get(r(`${R()}/vals`)).then(s => {
+      // Újratöltés után a pult a valódi (kapitánynál tárolt) állást mutassa.
+      const v = s.val() || {};
+      if (S.panelKey !== key || !S.panel) return;
+      for (const c of S.panel) if (c.id in v) S.vals[c.id] = v[c.id];
+      S.panel.forEach(paintCtl);
+    }).catch(() => { });
   }
 }
 function onOrder(o) {
@@ -445,7 +501,7 @@ function onOrder(o) {
 let hzTimer = null, shakeN = 0;
 function onHz(h) {
   clearTimeout(hzTimer);
-  if (h && S.hz && S.hz.id === h.id) return;
+  if (h && ((S.hz && S.hz.id === h.id) || h.id === S.hzDone)) return;
   S.hz = h || null;
   if (h) { shakeN = 0; sfx.alarm(); hzTimer = setTimeout(() => { S.hz = null; applyHz(); }, h.d + 1500); }
   applyHz();
@@ -466,7 +522,7 @@ function addShake(n) {
   if (!S.hz || S.hz.ty !== 'shake') return;
   shakeN += n; sfx.click();
   const m = $('#meter'); if (m) m.style.transform = `scaleX(${Math.min(1, shakeN / SHAKE_NEED)})`;
-  if (shakeN >= SHAKE_NEED) { const id = S.hz.id; S.hz = null; applyHz(); sfx.ok(); send({ t: 'shake', h: id }); }
+  if (shakeN >= SHAKE_NEED) { const id = S.hz.id; S.hzDone = id; S.hz = null; applyHz(); sfx.ok(); send({ t: 'shake', h: id }); }
 }
 
 // ====== Megjelenítés ======
@@ -554,7 +610,7 @@ const VIEWS = {
       <div id="lb"></div>
       <button class="small" id="out">Kilépés a szobából</button></div>`;
     const link = location.href;
-    $('#cp').onclick = async () => { try { await navigator.clipboard.writeText(link); $('#cp').textContent = 'Másolva!'; } catch { $('#cp').textContent = link; } };
+    $('#cp').onclick = async () => { try { await navigator.clipboard.writeText(link); $('#cp').textContent = 'Másolva!'; } catch { $('#cp').textContent = 'Nem sikerült – másold ki a címsorból'; } };
     if (navigator.share) { $('#sh').hidden = false; $('#sh').onclick = () => navigator.share({ title: 'Kozmikus Kiabálda', text: `Gyere játszani! Szobakód: ${S.code}`, url: link }).catch(() => { }); }
     $('#out').onclick = () => { leaveRoom(); render(); };
   },
@@ -623,31 +679,24 @@ function update() {
     $('#lb').innerHTML = S.host
       ? `<button class="big" id="go"${n < 1 ? ' disabled' : ''}>Indulás! (${n} fő)</button>${n < 2 ? '<p class="sub" style="margin-top:8px;text-align:center">Legalább 2 fő ajánlott – egyedül csak próbának jó.</p>' : ''}`
       : `<p class="sub" style="text-align:center">Várakozás, amíg a kapitány elindítja a játékot…</p>`;
-    const go = $('#go'); if (go) go.onclick = () => { au(); wake(); S.host.startGame(); };
+    const go = $('#go'); if (go) go.onclick = () => { if (!S.host || S.host.st.s !== 'lobby') return; go.disabled = true; au(); wake(); S.host.startGame(); };
   }
   if (screen === 'play') {
     $('#sec').textContent = st.sec || 1;
     $('#hull').style.transform = `scaleX(${(st.hull ?? 100) / 100})`;
     $('#prog').style.transform = `scaleX(${Math.min(1, (st.prog || 0) / (st.need || 1))})`;
-    hostGone();
   }
   if (screen === 'warp') {
-    $('#wmsg').textContent = `${st.sec}. szektor teljesítve! A burkolatot menet közben megfoltoztuk (${st.hull}%). Ha mindenki kész, indul a ${st.sec + 1}. szektor.`;
+    $('#wmsg').textContent = `${st.sec}. szektor teljesítve! A burkolatot menet közben megfoltoztuk (${st.hull}%). Ha mindenki kész, indul ${az(st.sec + 1)} ${st.sec + 1}. szektor.`;
     const rdy = st.rdy || {};
     $('#crew').innerHTML = crewHtml((p, x) => !x.on ? 'nincs itt' : rdy[p] ? 'kész ✓' : 'vár…');
     if (rdy[S.pid]) { $('#rdy').disabled = true; $('#rdy').textContent = 'Várakozás a többiekre…'; }
   }
   if (screen === 'over') {
-    $('#omsg').textContent = `Eljutottatok a ${st.sec || 1}. szektorig. Teljesített parancsok: ${st.tot || 0}.`;
+    $('#omsg').textContent = `Eljutottatok ${az(st.sec || 1)} ${st.sec || 1}. szektorig. Teljesített parancsok: ${st.tot || 0}.`;
     $('#ob').innerHTML = S.host ? `<button class="big" id="again">Új játék</button>` : `<p class="sub" style="text-align:center">A kapitány indíthat új játékot.</p>`;
-    const a = $('#again'); if (a) a.onclick = () => S.host.toLobby();
+    const a = $('#again'); if (a) a.onclick = () => { a.disabled = true; if (S.host) S.host.toLobby(); };
   }
-}
-function hostGone() {
-  let b = $('#hg');
-  if (S.st.hostGone && !S.host) {
-    if (!b) { b = document.createElement('div'); b.id = 'hg'; b.className = 'hzb'; b.style.color = '#fff'; b.style.top = '30%'; b.textContent = 'A kapitány kapcsolata megszakadt. Várakozás…'; $('.play').append(b); }
-  } else if (b) b.remove();
 }
 function ctlHtml(c) {
   const k = c.k, id = esc(c.id);
@@ -691,7 +740,7 @@ function applyHz() {
   const h = S.hz, ty = h ? h.ty : '';
   pl.classList.toggle('dark', ty === 'dark');
   pl.classList.toggle('fog', ty === 'fog');
-  pl.classList.toggle('scr', ty === 'scr');
+  pl.classList.toggle('scram', ty === 'scr');
   const cells = [...pl.querySelectorAll('.cell')];
   if (ty === 'scr') { const ord = shuffle(cells.map((_, i) => i)); cells.forEach((c, i) => c.style.order = ord[i]); }
   else cells.forEach(c => c.style.order = '');
@@ -719,6 +768,7 @@ async function boot() {
     try { const m = (await D.get(r(`kk/${again}/meta`))).val(); if (m) await enterRoom(again); else store.del('kk_room', true); } catch { }
   }
 }
+$('#take').onclick = takeOver;
 boot();
 window.__kk = { S, get host() { return S.host; } };
 }
